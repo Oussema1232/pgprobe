@@ -11,10 +11,12 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "pg_isready -h localhost -p 5432"]
+      test: ["CMD", "pg_isready", "-h", "localhost","-U","${POSTGRES_USER}","-d","${POSTGRES_DB}" ,"-p" ,"5432"]
       interval: 5s
       timeout: 3s
       retries: 5
       start_period: 10s
+    ports:
+      - "5433:5432"
 volumes:
   pgdata:
