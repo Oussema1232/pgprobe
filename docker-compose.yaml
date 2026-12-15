@@ -11,7 +11,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "pg_isready -h localhost -p ${POSTGRES_DB}"]
+      test: ["CMD", "pg_isready -h localhost -p 5432"]
       interval: 5s
       timeout: 3s
       retries: 5
