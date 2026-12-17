@@ -20,8 +20,8 @@ docker compose up -d
 ### Health
 
 - Check if the STATUS of the container is healthy with `docker compose ps` command
-- Run the command `docker exec -it CONTAINER_NAME psql -d DB_IN_env -U USER_IN_env`
-- Run a simple query `SELECT version()`
+- Run the command with the variables you already set in `.env` file `docker exec -it CONTAINER_NAME psql -d DB_IN_env_FILE -U USER_IN_env_FILE`
+- Run a simple query `SELECT version();`
 - exit connection with `exit`command
 
 
